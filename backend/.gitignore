@@ -1,0 +1,8 @@
+.venv/
+.env
+.qdrant/
+__pycache__/
+*.pyc
+# fastembed model cache (downloaded embedding model)
+.fastembed_cache/
+local_cache/

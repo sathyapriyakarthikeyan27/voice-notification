@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Personal AI Narrator",
+  "description": "Speaks short, personality-driven narration about your browsing habits — only on sites you explicitly enable.",
+  "version": "0.3.0",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Personal AI Narrator",
+    "default_popup": "popup.html"
+  }
+}

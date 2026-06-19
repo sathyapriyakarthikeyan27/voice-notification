@@ -1,0 +1,18 @@
+# RAG Meme Narrator backend
+# Pinned loosely for Python 3.9+. fastembed is ONNX-based (no PyTorch) so it
+# installs fast and runs on CPU — a practical default for this learning project.
+
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.7.4
+python-dotenv==1.0.1
+
+# Vector store client (includes a lightweight local mode for quick experiments)
+qdrant-client==1.9.2
+
+# Embeddings: multilingual sentence-transformers (MiniLM) via ONNX/fastembed.
+# Dense vectors now; Phase 2 can add a sparse model for hybrid search.
+fastembed==0.3.4
+
+# Generation
+anthropic==0.31.2

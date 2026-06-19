@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Narrator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+
+      <div class="header">
+        <h1>AI Narrator</h1>
+        <label class="inline-toggle">
+          <span>Active</span>
+          <input id="enabled" type="checkbox">
+        </label>
+      </div>
+
+      <!-- Consent gate: shown until the user accepts. Nothing is monitored
+           until consent is given AND a site is explicitly enabled. -->
+      <section id="consentCard" class="card" hidden>
+        <h2>Before you start</h2>
+        <p class="hint">
+          AI Narrator watches browsing behavior (idle time, scrolling, time on
+          page) <strong>only on sites you explicitly enable below</strong>. It
+          does not read page content, and it never sees sites you haven't enabled.
+          Page URLs and titles are not collected. See the
+          <a href="PRIVACY.md" target="_blank" rel="noopener">privacy policy</a>.
+        </p>
+        <div class="actions">
+          <button id="consentAccept">I understand &amp; agree</button>
+        </div>
+      </section>
+
+      <div id="mainUi">
+        <div class="stats-bar">
+          <span id="statNarrations">— narrations today</span>
+          <span class="dot">·</span>
+          <span id="statSession">— min session</span>
+        </div>
+
+        <div class="last-block">
+          <div class="last-label">Last said</div>
+          <div id="lastNarration">No narration yet.</div>
+        </div>
+
+        <!-- Per-site consent: monitoring runs only on enabled origins. -->
+        <section class="card">
+          <h2>Sites</h2>
+          <div id="currentSite" class="hint">—</div>
+          <div class="actions">
+            <button id="enableSiteBtn">Enable on this site</button>
+            <button id="disableSiteBtn" class="btn-secondary" hidden>Disable here</button>
+          </div>
+          <div class="last-label" style="margin-top:10px">Enabled sites</div>
+          <ul id="allowlist" class="allowlist"></ul>
+        </section>
+
+        <section class="card">
+          <h2>Voice</h2>
+
+          <label>
+            <span>Speak aloud</span>
+            <input id="voiceEnabled" type="checkbox">
+          </label>
+
+          <label>
+            <span>Personality</span>
+            <select id="personality">
+              <option value="coach">Coach</option>
+              <option value="savage">Savage</option>
+              <option value="calm">Calm</option>
+              <option value="friend">Friend</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Frequency</span>
+            <select id="frequency">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Browser voice</span>
+            <select id="voiceName">
+              <option value="">Default</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Pitch</span>
+            <input id="pitch" type="number" min="0.5" max="2" step="0.1">
+          </label>
+
+          <label>
+            <span>Rate</span>
+            <input id="rate" type="number" min="0.6" max="1.6" step="0.1">
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Thresholds</h2>
+
+          <label>
+            <span>Idle (sec)</span>
+            <input id="idleThresholdSeconds" type="number" min="15" step="15">
+          </label>
+
+          <label>
+            <span>Scroll (sec)</span>
+            <input id="doomscrollThresholdSeconds" type="number" min="30" step="30">
+          </label>
+
+          <label>
+            <span>Page focus (sec)</span>
+            <input id="overfocusThresholdSeconds" type="number" min="60" step="60">
+          </label>
+
+          <label>
+            <span>Cooldown (sec)</span>
+            <input id="globalCooldownSeconds" type="number" min="10" step="10">
+          </label>
+        </section>
+
+        <details class="card">
+          <summary>
+            AI backend
+            <span class="badge" id="ragBadge"></span>
+          </summary>
+
+          <label>
+            <span>Enable</span>
+            <input id="ragEnabled" type="checkbox">
+          </label>
+
+          <label>
+            <span>Backend URL</span>
+            <input id="ragEndpoint" type="url" placeholder="http://localhost:8000">
+          </label>
+
+          <label>
+            <span>Language</span>
+            <select id="language">
+              <option value="en">English</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Premium voice (via backend)</span>
+            <input id="ttsViaBackend" type="checkbox">
+          </label>
+
+          <div id="ttsStatus" class="hint"></div>
+
+          <p class="hint">
+            Narration text and premium voice are generated by your own local
+            backend. Any API keys (Claude, ElevenLabs) live on the backend —
+            never in this extension. With the backend off, the extension uses
+            fully local lines and your browser's built-in voice.
+          </p>
+        </details>
+
+        <div class="actions">
+          <button id="save">Save</button>
+          <button id="testBtn" class="btn-secondary">Test voice</button>
+        </div>
+
+        <div id="status" role="status"></div>
+      </div>
+
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
